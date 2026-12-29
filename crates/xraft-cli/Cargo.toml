@@ -1,0 +1,31 @@
+[package]
+name = "xraft-cli"
+description = "Node daemon and cross-process benchmark client for xraft"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+xraft-core = { path = "../xraft-core" }
+xraft-kv = { path = "../xraft-kv" }
+xraft-runtime = { path = "../xraft-runtime" }
+xraft-transport = { path = "../xraft-transport" }
+xraft-wal = { path = "../xraft-wal" }
+
+[features]
+default = []
+# Opt-in TLS across the node's peer transport and frontend/admin endpoints.
+tls = ["xraft-runtime/tls", "xraft-transport/tls"]
+
+[[bin]]
+name = "xraft-node"
+path = "src/bin/node.rs"
+
+[[bin]]
+name = "xraft-bench"
+path = "src/bin/bench.rs"
+
+[[bin]]
+name = "xraft-controller"
+path = "src/bin/controller.rs"

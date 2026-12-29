@@ -1,0 +1,18 @@
+[package]
+name = "xraft-transport"
+description = "Zero-dependency TCP transport for xraft: std threads, framed wire protocol, batching, back-pressure"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+xraft-core = { path = "../xraft-core" }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"], optional = true }
+rustls-pemfile = { version = "2", optional = true }
+
+[features]
+default = []
+# Opt-in TLS. The default build stays zero-dependency; enabling `tls` pulls
+# rustls (ring provider) for in-process, AES-NI-accelerated encryption.
+tls = ["dep:rustls", "dep:rustls-pemfile"]

@@ -1,0 +1,27 @@
+[package]
+name = "xraft-runtime"
+description = "Threaded node driver for xraft: raft/persister/apply threads, client handle, flow control, metrics"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+xraft-core = { path = "../xraft-core" }
+xraft-transport = { path = "../xraft-transport", optional = true }
+xraft-kv = { path = "../xraft-kv", optional = true }
+
+[features]
+default = []
+# Opt-in TLS for the frontend/admin endpoints, forwarded to the transport's
+# rustls-backed `tls` feature. The default build stays zero-dependency.
+tls = ["dep:xraft-transport", "xraft-transport/tls"]
+# The KV range-migration executor (§50): concrete over the reference KV state
+# machine, so it pulls xraft-kv in. The generic runtime stays kv-free.
+migration = ["dep:xraft-kv"]
+
+[dev-dependencies]
+xraft-kv = { path = "../xraft-kv" }
+xraft-transport = { path = "../xraft-transport" }
+xraft-wal = { path = "../xraft-wal" }
+xraft-testkit = { path = "../xraft-testkit" }

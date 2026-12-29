@@ -1,0 +1,10 @@
+[package]
+name = "xraft-kv"
+description = "Example replicated KV state machine built on xraft-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+xraft-core = { path = "../xraft-core" }

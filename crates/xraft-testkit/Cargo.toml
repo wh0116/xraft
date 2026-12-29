@@ -1,0 +1,11 @@
+[package]
+name = "xraft-testkit"
+description = "Deterministic simulator, fault injection, invariant checks and linearizability checker for xraft"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+xraft-core = { path = "../xraft-core" }
+xraft-kv = { path = "../xraft-kv" }

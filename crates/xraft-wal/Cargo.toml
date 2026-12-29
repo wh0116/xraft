@@ -1,0 +1,13 @@
+[package]
+name = "xraft-wal"
+description = "Segmented, CRC-protected write-ahead log with group commit for xraft"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+xraft-core = { path = "../xraft-core" }
+
+[dev-dependencies]
+xraft-testkit = { path = "../xraft-testkit" }

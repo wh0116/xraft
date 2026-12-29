@@ -1,0 +1,12 @@
+[package]
+name = "xraft-core"
+description = "XRaft consensus core: deterministic Raft state machine with pluggable log store and state machine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+xraft-testkit = { path = "../xraft-testkit" }

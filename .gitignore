@@ -1,0 +1,14 @@
+# Rust build artifacts
+/target/
+
+# Local scratch: bench logs, debug output, TLC traces, rebuilt test binaries
+/.tmp/
+
+# TLC model-checker generated state and trace files
+/spec/states/
+/spec/*_TTrace_*
+
+# Editor / OS noise
+*.swp
+*~
+.DS_Store
