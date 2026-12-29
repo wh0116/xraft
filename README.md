@@ -202,6 +202,8 @@ propagation) — see the roadmap and honest-boundary sections of [`xraft.md`](xr
 It is a consensus engine, not a turnkey database: SQL, query planning and full
 storage-engine semantics are out of scope.
 
+Developed and maintained by **苏州炎磐科技 (Suzhou Yanpan Technology)**.
+
 ## License
 
 Licensed under the [Apache License, Version 2.0](LICENSE).
