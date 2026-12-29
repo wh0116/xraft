@@ -1,5 +1,6 @@
 # XRaft
 
+[![Version](https://img.shields.io/github/v/tag/wh0116/xraft?label=version&sort=semver)](https://github.com/wh0116/xraft/tags)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/rust-1.75%2B-orange.svg)](https://www.rust-lang.org)
 [![Dependencies](https://img.shields.io/badge/default%20deps-zero-brightgreen.svg)](#design-principles)
@@ -193,11 +194,14 @@ and drive real timing.
 
 ## Project status
 
-XRaft is **v1.0.0**. The consensus core, multi-group
+The consensus core, multi-group
 runtime, WAL, transport, online migration and the verification layer are
 implemented and tested. Some advanced items are intentionally deferred behind
 scenario gates (e.g. the EPaxos-style leaderless fast path, dynamic quorums, DAG
 propagation) — see the roadmap and honest-boundary sections of [`xraft.md`](xraft.md).
+Released versions are tracked by [tags](https://github.com/wh0116/xraft/tags) and
+[Releases](https://github.com/wh0116/xraft/releases); the version badge above
+reflects the latest tag automatically.
 
 It is a consensus engine, not a turnkey database: SQL, query planning and full
 storage-engine semantics are out of scope.
