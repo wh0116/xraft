@@ -193,7 +193,7 @@ and drive real timing.
 
 ## Project status
 
-XRaft is **v0.1.0**, under active development. The consensus core, multi-group
+XRaft is **v1.0.0**. The consensus core, multi-group
 runtime, WAL, transport, online migration and the verification layer are
 implemented and tested. Some advanced items are intentionally deferred behind
 scenario gates (e.g. the EPaxos-style leaderless fast path, dynamic quorums, DAG
