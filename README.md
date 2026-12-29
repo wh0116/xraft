@@ -16,6 +16,10 @@ standalone consensus service.
 > XRaft is a **consensus kernel**, not a database. It replicates *your* state
 > machine; the reference KV store in `xraft-kv` is an example, not the product.
 
+<p align="center">
+  <img src="docs/architecture.svg" alt="XRaft architecture: many groups on shared workers in one process, replicated across a cluster" width="100%">
+</p>
+
 ---
 
 ## Highlights

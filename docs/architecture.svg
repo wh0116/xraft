@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#10161f"/>
+    </linearGradient>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arrg" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#3fb950"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="640" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <text x="60" y="66" font-size="46" font-weight="700" fill="#f0f6fc">XRaft</text>
+  <text x="60" y="98" font-size="18" fill="#8b949e">A zero-dependency Raft consensus &amp; replication engine in Rust</text>
+
+  <!-- Feature pills -->
+  <g font-size="13" fill="#c9d1d9">
+    <rect x="60"  y="118" width="96"  height="26" rx="13" fill="#21262d" stroke="#30363d"/>
+    <text x="108" y="135" text-anchor="middle">Zero deps</text>
+    <rect x="166" y="118" width="92"  height="26" rx="13" fill="#21262d" stroke="#30363d"/>
+    <text x="212" y="135" text-anchor="middle">Fast Mode</text>
+    <rect x="268" y="118" width="104" height="26" rx="13" fill="#21262d" stroke="#30363d"/>
+    <text x="320" y="135" text-anchor="middle">Multi-group</text>
+    <rect x="382" y="118" width="130" height="26" rx="13" fill="#21262d" stroke="#30363d"/>
+    <text x="447" y="135" text-anchor="middle">Online migration</text>
+    <rect x="522" y="118" width="118" height="26" rx="13" fill="#21262d" stroke="#30363d"/>
+    <text x="581" y="135" text-anchor="middle">TLA+ verified</text>
+  </g>
+
+  <!-- ===================== Left panel: node internals ===================== -->
+  <rect x="60" y="176" width="520" height="416" rx="12" fill="#161b22" stroke="#30363d"/>
+  <text x="84" y="208" font-size="17" font-weight="600" fill="#58a6ff">One process · many groups</text>
+
+  <!-- frontend / admin -->
+  <rect x="84" y="226" width="472" height="42" rx="8" fill="#21262d" stroke="#30363d"/>
+  <text x="320" y="252" font-size="14" fill="#c9d1d9" text-anchor="middle">Frontend (wire protocol)  ·  Admin (metrics / HTTP)</text>
+
+  <!-- arrows down to groups -->
+  <line x1="160" y1="268" x2="160" y2="298" stroke="#58a6ff" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="320" y1="268" x2="320" y2="298" stroke="#58a6ff" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="480" y1="268" x2="480" y2="298" stroke="#58a6ff" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- group boxes -->
+  <g>
+    <rect x="84"  y="300" width="146" height="78" rx="8" fill="#1f2733" stroke="#3fb950"/>
+    <text x="157" y="328" font-size="15" font-weight="600" fill="#f0f6fc" text-anchor="middle">Group 0</text>
+    <text x="157" y="350" font-size="12" fill="#8b949e" text-anchor="middle">core · KV · WAL</text>
+    <text x="157" y="367" font-size="11" fill="#3fb950" text-anchor="middle">leader</text>
+
+    <rect x="247" y="300" width="146" height="78" rx="8" fill="#1f2733" stroke="#30363d"/>
+    <text x="320" y="328" font-size="15" font-weight="600" fill="#f0f6fc" text-anchor="middle">Group 1</text>
+    <text x="320" y="350" font-size="12" fill="#8b949e" text-anchor="middle">core · KV · WAL</text>
+    <text x="320" y="367" font-size="11" fill="#8b949e" text-anchor="middle">follower</text>
+
+    <rect x="410" y="300" width="146" height="78" rx="8" fill="#1f2733" stroke="#30363d"/>
+    <text x="483" y="328" font-size="15" font-weight="600" fill="#f0f6fc" text-anchor="middle">Group N</text>
+    <text x="483" y="350" font-size="12" fill="#8b949e" text-anchor="middle">core · KV · WAL</text>
+    <text x="483" y="367" font-size="11" fill="#8b949e" text-anchor="middle">…</text>
+  </g>
+
+  <!-- arrows down to shared infra -->
+  <line x1="157" y1="378" x2="157" y2="408" stroke="#58a6ff" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="320" y1="378" x2="320" y2="408" stroke="#58a6ff" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="483" y1="378" x2="483" y2="408" stroke="#58a6ff" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- shared infrastructure -->
+  <rect x="84" y="410" width="472" height="86" rx="8" fill="#21262d" stroke="#d29922"/>
+  <text x="320" y="436" font-size="14" font-weight="600" fill="#d29922" text-anchor="middle">Shared infrastructure</text>
+  <text x="320" y="458" font-size="12.5" fill="#c9d1d9" text-anchor="middle">raft / apply workers  ·  sync pool (group-commit fsync)</text>
+  <text x="320" y="477" font-size="12.5" fill="#c9d1d9" text-anchor="middle">scheduler + migration executor  ·  TCP transport</text>
+
+  <text x="320" y="528" font-size="12.5" fill="#8b949e" text-anchor="middle">Groups share workers &amp; fsync, yet are fault-isolated.</text>
+  <text x="320" y="548" font-size="12.5" fill="#8b949e" text-anchor="middle">Hot ranges split &amp; move online — no downtime.</text>
+
+  <!-- ===================== Right panel: cluster ===================== -->
+  <rect x="620" y="176" width="520" height="416" rx="12" fill="#161b22" stroke="#30363d"/>
+  <text x="644" y="208" font-size="17" font-weight="600" fill="#3fb950">Cluster replication</text>
+
+  <!-- replication edges (triangle, edge-to-edge) -->
+  <line x1="840" y1="300" x2="744" y2="410" stroke="#3fb950" stroke-width="1.8" marker-end="url(#arrg)"/>
+  <line x1="814" y1="442" x2="944" y2="442" stroke="#3fb950" stroke-width="1.8" marker-end="url(#arrg)"/>
+  <line x1="1000" y1="412" x2="920" y2="302" stroke="#3fb950" stroke-width="1.8" marker-end="url(#arrg)"/>
+
+  <!-- node 1 (top) -->
+  <rect x="806" y="240" width="148" height="60" rx="10" fill="#1f2733" stroke="#3fb950"/>
+  <text x="880" y="266" font-size="15" font-weight="600" fill="#f0f6fc" text-anchor="middle">Node 1</text>
+  <text x="880" y="286" font-size="11.5" fill="#8b949e" text-anchor="middle">G0 leader · G1 · GN</text>
+
+  <!-- node 2 (bottom left) -->
+  <rect x="666" y="412" width="148" height="60" rx="10" fill="#1f2733" stroke="#30363d"/>
+  <text x="740" y="438" font-size="15" font-weight="600" fill="#f0f6fc" text-anchor="middle">Node 2</text>
+  <text x="740" y="458" font-size="11.5" fill="#8b949e" text-anchor="middle">G0 · G1 leader · GN</text>
+
+  <!-- node 3 (bottom right) -->
+  <rect x="946" y="412" width="148" height="60" rx="10" fill="#1f2733" stroke="#30363d"/>
+  <text x="1020" y="438" font-size="15" font-weight="600" fill="#f0f6fc" text-anchor="middle">Node 3</text>
+  <text x="1020" y="458" font-size="11.5" fill="#8b949e" text-anchor="middle">G0 · G1 · GN leader</text>
+
+  <text x="880" y="520" font-size="12.5" fill="#8b949e" text-anchor="middle">Each group replicates across nodes: one leader,</text>
+  <text x="880" y="540" font-size="12.5" fill="#8b949e" text-anchor="middle">followers catch up via WAL / snapshots.</text>
+  <text x="880" y="560" font-size="12.5" fill="#8b949e" text-anchor="middle">Leaders spread across nodes → multi-group scale.</text>
+
+  <!-- footer -->
+  <text x="60" y="618" font-size="12" fill="#6e7681">Fast Mode parallel commit · Raft ordering fallback · lease reads · always-on invariants + TLA+ / TLC · deterministic simulation</text>
+</svg>
