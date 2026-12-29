@@ -55,8 +55,8 @@ standalone consensus service.
 | Pluggable storage & transport | `LogStore` / `StateMachine` / `Transport` traits; no binding to LSM, TCP, or any database |
 | Honest boundaries | One commit costs ≥ 1 RTT; under the same fault model it does not beat majority consensus — the wins are latency, leader-position decoupling, and multi-group scale |
 
-The full design rationale, trade-offs and step-by-step implementation record live
-in [`xraft.md`](xraft.md).
+See the [architecture diagram](docs/architecture.svg) for the system layout; a
+detailed design document is forthcoming.
 
 ## Workspace layout
 
@@ -202,7 +202,7 @@ The consensus core, multi-group
 runtime, WAL, transport, online migration and the verification layer are
 implemented and tested. Some advanced items are intentionally deferred behind
 scenario gates (e.g. the EPaxos-style leaderless fast path, dynamic quorums, DAG
-propagation) — see the roadmap and honest-boundary sections of [`xraft.md`](xraft.md).
+propagation).
 Released versions are tracked by [tags](https://github.com/wh0116/xraft/tags) and
 [Releases](https://github.com/wh0116/xraft/releases); the version badge above
 reflects the latest tag automatically.

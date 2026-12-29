@@ -4,6 +4,9 @@
 # Local scratch: bench logs, debug output, TLC traces, rebuilt test binaries
 /.tmp/
 
+# Internal implementation log (kept locally, not published)
+/xraft.md
+
 # TLC model-checker generated state and trace files
 /spec/states/
 /spec/*_TTrace_*
